@@ -1,5 +1,5 @@
 /*
- * AE Project Janitor v0.1.0
+ * AE Project Organizer v0.1.0
  * A safe, open-source After Effects project organizer.
  *
  * Safety rules:
@@ -231,7 +231,7 @@
         }
 
         var folders = {};
-        app.beginUndoGroup("AE Project Janitor: Organize");
+        app.beginUndoGroup("AE Project Organizer: Organize");
         try {
             for (var key in needed) {
                 if (needed.hasOwnProperty(key)) {
@@ -251,7 +251,7 @@
 
     function reportText(result) {
         var lines = [];
-        lines.push("AE Project Janitor report");
+        lines.push("AE Project Organizer report");
         lines.push("");
         lines.push(formatScan(result));
 
@@ -277,14 +277,14 @@
     function buildUI(thisObj) {
         var panel = (thisObj instanceof Panel)
             ? thisObj
-            : new Window("palette", "AE Project Janitor", undefined, { resizeable: true });
+            : new Window("palette", "AE Project Organizer", undefined, { resizeable: true });
 
         panel.orientation = "column";
         panel.alignChildren = ["fill", "top"];
         panel.spacing = 8;
         panel.margins = 12;
 
-        var title = panel.add("statictext", undefined, "AE Project Janitor v" + VERSION);
+        var title = panel.add("statictext", undefined, "AE Project Organizer v" + VERSION);
         title.alignment = ["center", "top"];
 
         var help = panel.add(

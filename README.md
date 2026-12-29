@@ -1,4 +1,4 @@
-# AE Project Janitor
+# AE Project Organizer
 
 A safe, open-source After Effects panel that organizes messy projects without deleting anything.
 
@@ -21,17 +21,17 @@ A safe, open-source After Effects panel that organizes messy projects without de
 ## Install
 
 1. Close After Effects.
-2. Copy `AE_Project_Janitor.jsx` into the ScriptUI Panels folder:
+2. Copy `AE_Project_Organizer.jsx` into the ScriptUI Panels folder:
    - Windows: `C:\Program Files\Adobe\Adobe After Effects <version>\Support Files\Scripts\ScriptUI Panels\`
    - macOS: `/Applications/Adobe After Effects <version>/Scripts/ScriptUI Panels/`
 3. Open After Effects.
-4. Open **Window > AE_Project_Janitor.jsx**.
+4. Open **Window > AE_Project_Organizer.jsx**.
 
 You can also run it once through **File > Scripts > Run Script File...**.
 
 ## Safety
 
-AE Project Janitor never deletes project items. Version 0.1.0 only moves items that are currently at the project root. Test it on a duplicate project first.
+AE Project Organizer never deletes project items. Version 0.1.0 only moves items that are currently at the project root. Test it on a duplicate project first.
 
 ## Roadmap
 
