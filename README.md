@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme-hero.webp" alt="MotionForge" width="100%">
+<img src="assets/motionforge-channel-banner.webp" alt="MotionForge" width="100%">
 
 # MotionForge
 
