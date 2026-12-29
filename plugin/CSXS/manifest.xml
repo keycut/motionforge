@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.keycut.aeprojectorganizer" ExtensionBundleVersion="1.0.0" ExtensionBundleName="AE Project Organizer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.keycut.motionforge" ExtensionBundleVersion="1.0.0" ExtensionBundleName="MotionForge" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
-    <Extension Id="com.keycut.aeprojectorganizer.panel" Version="1.0.0"/>
+    <Extension Id="com.keycut.motionforge.panel" Version="1.0.0"/>
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>
@@ -11,7 +11,7 @@
     <RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="11.0"/></RequiredRuntimeList>
   </ExecutionEnvironment>
   <DispatchInfoList>
-    <Extension Id="com.keycut.aeprojectorganizer.panel">
+    <Extension Id="com.keycut.motionforge.panel">
       <DispatchInfo>
         <Resources>
           <MainPath>./index.html</MainPath>
@@ -20,7 +20,7 @@
         <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle>
         <UI>
           <Type>Panel</Type>
-          <Menu>AE Project Organizer</Menu>
+          <Menu>MotionForge</Menu>
           <Geometry>
             <Size><Height>640</Height><Width>380</Width></Size>
             <MinSize><Height>420</Height><Width>280</Width></MinSize>

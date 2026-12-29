@@ -16,7 +16,7 @@
   <g font-family="Arial, Helvetica, sans-serif">
     <rect x="72" y="64" width="118" height="118" rx="24" fill="#1e1b4b" stroke="url(#accent)" stroke-width="3"/>
     <text x="131" y="145" text-anchor="middle" font-size="58" font-weight="700" fill="#c4b5fd">Ae</text>
-    <text x="72" y="248" font-size="58" font-weight="700" fill="#ffffff">AE Project Organizer</text>
+    <text x="72" y="248" font-size="58" font-weight="700" fill="#ffffff">MotionForge</text>
     <text x="74" y="300" font-size="27" fill="#dbeafe">Organize messy After Effects projects safely — without deleting anything.</text>
     <g font-size="21" font-weight="700">
       <rect x="74" y="330" width="150" height="42" rx="21" fill="#312e81"/>

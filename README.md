@@ -1,27 +1,27 @@
 <div align="center">
 
-<img src="assets/readme-hero.webp" alt="AE Project Organizer" width="100%">
+<img src="assets/readme-hero.webp" alt="MotionForge" width="100%">
 
-# AE Project Organizer
+# MotionForge
 
 ### Organize projects. Build motion. Shape every curve.
 
 A responsive dark-neon After Effects panel with project organization, X-style expression tools, live motion preview, a Flow-style easing editor, anchor-point controls, layer creation, transform helpers, and common effects.
 
-[![Release](https://img.shields.io/github/v/release/keycut/ae-project-organizer?style=for-the-badge&color=8b5cff)](https://github.com/keycut/ae-project-organizer/releases/latest)
+[![Release](https://img.shields.io/github/v/release/keycut/motionforge?style=for-the-badge&color=8b5cff)](https://github.com/keycut/motionforge/releases/latest)
 [![After Effects](https://img.shields.io/badge/After%20Effects-2023%2B-22e6ff?style=for-the-badge)](https://www.adobe.com/products/aftereffects.html)
-[![License](https://img.shields.io/github/license/keycut/ae-project-organizer?style=for-the-badge&color=ff4fd8)](LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/keycut/ae-project-organizer/total?style=for-the-badge&color=7c6cff)](https://github.com/keycut/ae-project-organizer/releases)
+[![License](https://img.shields.io/github/license/keycut/motionforge?style=for-the-badge&color=ff4fd8)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/keycut/motionforge/total?style=for-the-badge&color=7c6cff)](https://github.com/keycut/motionforge/releases)
 
-**[Download the latest release](https://github.com/keycut/ae-project-organizer/releases/latest)** · **[Report a bug](https://github.com/keycut/ae-project-organizer/issues)** · **[Request a feature](https://github.com/keycut/ae-project-organizer/issues)**
+**[Download the latest release](https://github.com/keycut/motionforge/releases/latest)** · **[Report a bug](https://github.com/keycut/motionforge/issues)** · **[Request a feature](https://github.com/keycut/motionforge/issues)**
 
 </div>
 
 ---
 
-## Why AE Project Organizer?
+## Why MotionForge?
 
-Motion work gets messy fast. AE Project Organizer brings the small actions you repeat all day into one clean, responsive panel:
+Motion work gets messy fast. MotionForge brings the small actions you repeat all day into one clean, responsive panel:
 
 - Clean up the Project panel without deleting anything
 - Apply production-ready expressions from an icon grid
@@ -139,9 +139,9 @@ The panel adapts when docked narrow, floating wide, or resized:
 1. Download the latest release ZIP.
 2. Extract it.
 3. Copy the `plugin` folder into Adobe's CEP extensions directory.
-4. Rename the copied folder to `com.keycut.aeprojectorganizer`.
+4. Rename the copied folder to `com.keycut.motionforge`.
 5. Restart After Effects.
-6. Open **Window > Extensions > AE Project Organizer**.
+6. Open **Window > Extensions > MotionForge**.
 
 Extension directories:
 

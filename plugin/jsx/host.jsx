@@ -1,5 +1,5 @@
 /*
- * AE Project Organizer v0.5.0
+ * MotionForge v0.5.0
  * A safe, open-source After Effects project organizer.
  *
  * Safety rules:
@@ -231,7 +231,7 @@
         }
 
         var folders = {};
-        app.beginUndoGroup("AE Project Organizer: Organize");
+        app.beginUndoGroup("MotionForge: Organize");
         try {
             for (var key in needed) {
                 if (needed.hasOwnProperty(key)) {
@@ -251,7 +251,7 @@
 
     function reportText(result) {
         var lines = [];
-        lines.push("AE Project Organizer report");
+        lines.push("MotionForge report");
         lines.push("");
         lines.push(formatScan(result));
 
@@ -354,7 +354,7 @@
         }
         var expression = expressionFor(name, amount, frequency);
         var applied = 0;
-        app.beginUndoGroup("AE Project Organizer: Apply Expression");
+        app.beginUndoGroup("MotionForge: Apply Expression");
         try {
             for (var i = 0; i < props.length; i++) {
                 if (props[i].canSetExpression) {
@@ -389,7 +389,7 @@
             throw new Error("Open a composition and select a layer or property first.");
         }
         var removed = 0;
-        app.beginUndoGroup("AE Project Organizer: Remove Expressions");
+        app.beginUndoGroup("MotionForge: Remove Expressions");
         try {
             for (var i = 0; i < props.length; i++) {
                 if (props[i].canSetExpression && props[i].expression !== "") {
@@ -424,7 +424,7 @@
         var comp = activeComp();
         var layers = selectedLayers();
         var changed = 0;
-        app.beginUndoGroup("AE Project Organizer: Set Anchor Point");
+        app.beginUndoGroup("MotionForge: Set Anchor Point");
         try {
             for (var i = 0; i < layers.length; i++) {
                 var layer = layers[i];
@@ -480,7 +480,7 @@
     function centerSelectedLayers() {
         var comp = activeComp();
         var layers = selectedLayers();
-        app.beginUndoGroup("AE Project Organizer: Center Layers");
+        app.beginUndoGroup("MotionForge: Center Layers");
         try {
             for (var i = 0; i < layers.length; i++) {
                 var position = layers[i].property("ADBE Transform Group").property("ADBE Position");
@@ -500,7 +500,7 @@
     function fitSelectedLayers(mode) {
         var comp = activeComp();
         var layers = selectedLayers();
-        app.beginUndoGroup("AE Project Organizer: Fit Layers");
+        app.beginUndoGroup("MotionForge: Fit Layers");
         try {
             for (var i = 0; i < layers.length; i++) {
                 var layer = layers[i];
@@ -528,7 +528,7 @@
             }
         }
         var layer = null;
-        app.beginUndoGroup("AE Project Organizer: Create " + kind);
+        app.beginUndoGroup("MotionForge: Create " + kind);
         try {
             if (kind === "Null") {
                 layer = comp.layers.addNull();
@@ -577,7 +577,7 @@
     function applyEffect(matchName, displayName) {
         var layers = selectedLayers();
         var applied = 0;
-        app.beginUndoGroup("AE Project Organizer: Add " + displayName);
+        app.beginUndoGroup("MotionForge: Add " + displayName);
         try {
             for (var i = 0; i < layers.length; i++) {
                 var effects = layers[i].property("ADBE Effect Parade");
@@ -626,7 +626,7 @@
         if (!(comp instanceof CompItem)) return "Open a composition first.";
         var props = comp.selectedProperties;
         var changed = 0;
-        app.beginUndoGroup("AE Project Organizer: Apply Easing Curve");
+        app.beginUndoGroup("MotionForge: Apply Easing Curve");
         try {
             for (var i = 0; i < props.length; i++) {
                 var prop = props[i];
@@ -690,7 +690,7 @@
             }
         }
         var changed = 0;
-        app.beginUndoGroup("AE Project Organizer: Apply " + name);
+        app.beginUndoGroup("MotionForge: Apply " + name);
         try {
             for (var p = 0; p < props.length; p++) {
                 if (props[p].canSetExpression) {
