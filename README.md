@@ -104,3 +104,23 @@ If you test the panel, please include:
 ## License
 
 MIT © Amir Mohammad Solgi
+
+
+## CEP Panel
+
+The repository now includes a responsive dark neon CEP panel in `plugin/`, with:
+
+- Project organizer
+- X-style expression tools with per-tool controls and live preview
+- Flow-style easing curve editor with draggable handles and curve presets
+- Anchor point grid, layer creation, transform helpers, and common effects
+- Automatic parenting of selected layers to a newly created Null
+
+### Panel installation
+
+Copy the `plugin` folder to the Adobe CEP extensions directory and rename it to `com.keycut.aeprojectorganizer`, then restart After Effects and open **Window > Extensions > AE Project Organizer**.
+
+- Windows: `%APPDATA%\Adobe\CEP\extensions\`
+- macOS: `~/Library/Application Support/Adobe/CEP/extensions/`
+
+Unsigned development panels may require Adobe CEP PlayerDebugMode to be enabled.
