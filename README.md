@@ -1,40 +1,109 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="AE Project Organizer" width="100%">
-</p>
+<div align="center">
 
-<p align="center">
-  <strong>A safe, open-source After Effects panel that organizes messy projects without deleting anything.</strong>
-</p>
+<img src="assets/readme-hero.png" alt="AE Project Organizer" width="100%">
 
-<p align="center">
-  <a href="https://github.com/keycut/ae-project-organizer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/keycut/ae-project-organizer"></a>
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg">
-  <img alt="After Effects" src="https://img.shields.io/badge/After%20Effects-ScriptUI-9999FF.svg">
-</p>
+# AE Project Organizer
+
+### Organize projects. Build motion. Shape every curve.
+
+A responsive dark-neon After Effects panel with project organization, X-style expression tools, live motion preview, a Flow-style easing editor, anchor-point controls, layer creation, transform helpers, and common effects.
+
+[![Release](https://img.shields.io/github/v/release/keycut/ae-project-organizer?style=for-the-badge&color=8b5cff)](https://github.com/keycut/ae-project-organizer/releases/latest)
+[![After Effects](https://img.shields.io/badge/After%20Effects-2023%2B-22e6ff?style=for-the-badge)](https://www.adobe.com/products/aftereffects.html)
+[![License](https://img.shields.io/github/license/keycut/ae-project-organizer?style=for-the-badge&color=ff4fd8)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/keycut/ae-project-organizer/total?style=for-the-badge&color=7c6cff)](https://github.com/keycut/ae-project-organizer/releases)
+
+**[Download the latest release](https://github.com/keycut/ae-project-organizer/releases/latest)** · **[Report a bug](https://github.com/keycut/ae-project-organizer/issues)** · **[Request a feature](https://github.com/keycut/ae-project-organizer/issues)**
+
+</div>
+
+---
 
 ## Why AE Project Organizer?
 
-Motion projects grow fast. Comps, footage, audio, images, and solids end up mixed together at the project root, while missing and unused items quietly pile up.
+Motion work gets messy fast. AE Project Organizer brings the small actions you repeat all day into one clean, responsive panel:
 
-AE Project Organizer gives you a clean structure in one click — safely:
+- Clean up the Project panel without deleting anything
+- Apply production-ready expressions from an icon grid
+- Tune every tool with its own real controls
+- Preview motion before applying it
+- Shape easing curves visually and apply them to selected keyframes
+- Move anchor points without shifting the artwork
+- Create layers and parent selected layers to a new Null automatically
+- Add common effects in one click
 
-- **Nothing is deleted.**
-- Existing folders and their contents are left untouched.
-- Only root-level items are moved.
-- Organizing runs as **one undo step**.
+## Flow-style Curve Editor
 
-## Features
+<img src="assets/readme-curve-editor.png" alt="Flow-style curve editor" width="100%">
 
-| Feature | What it does |
-| --- | --- |
-| **Scan Project** | Counts root-level comps, video, audio, images, solids, and other items |
-| **Organize Root Items** | Moves root items into numbered folders |
-| **Cleanup Report** | Lists missing footage and unused project items |
-| **Safe by default** | Report-only cleanup; no automatic deletion |
-| **Expression presets** | Apply Wiggle, Bounce, Squash and Stretch, Flicker, Stop Motion, Orbit, Pendulum, Float, Spin, and Loop presets to selected properties |
-| **Remove expressions** | Clear expressions from selected properties in one click |
+Drag the Bézier handles, watch the rhythm of the curve, choose from visual presets, and apply the result directly to selected keyframes.
 
-### Folder structure
+Included presets:
+
+`Linear` · `Ease` · `Ease In` · `Ease Out` · `Ease In Out` · `Back` · `Snap` · `Smooth` · `Fast Start` · `Slow End`
+
+## Expression Tools
+
+The expression library follows the workflow and controls of the X panel, rebuilt for a modern responsive CEP interface.
+
+| Tool | Controls |
+|---|---|
+| Bounce | Amplitude, Frequency, Decay, Time Max |
+| Squash & Stretch | Max Deviation, Speed, Decay |
+| Loop X,Y | Amplitude, Cycle Duration, Phase, Ease, Noise, Offset, Axis |
+| Light Flicker | Cycle, Blinks, Pause, Min/Max Opacity, Rest |
+| Bounce Physics | Height, Gravity, Bounce Factor |
+| Stop Motion | FPS |
+| Wave Position | Amplitude, Direction, Axis X/Y, Curve Power |
+| Follow Delay | Delay |
+| Pendulum Swing | Amplitude, Frequency, Stop Time, Length |
+| Orbit | Radius, Speed |
+| Audio Position | Divisor |
+| Smart Motion | AMP, FREQ, DECAY, Type, Amount, Delay |
+| Map Range | Input Min/Max, Output Min/Max |
+| Gravity Drop | Gravity, Start Delay, Direction X/Y/Z |
+| Face Target | Delay |
+| Speed Rotation | Multiplier, Direction |
+| Range Glow | Full ON/OFF Distance, Output Min/Max |
+| Path Wave | Base Amp, Frequency, Shape, Rot→PX, Max Speed, Smooth Frames |
+| Anchor Lock | Lock From Left |
+| Center Lock | X/Y Offset |
+| Time | Multiplier |
+| Wiggle | Frequency, Amplitude |
+| Loop | Type, NumKeys |
+| Lock Position | Axis |
+
+Every slider also has a numeric field, so values can be typed precisely.
+
+## Quick Tools
+
+<img src="assets/readme-quick-tools.png" alt="Quick Tools" width="100%">
+
+### Anchor Point
+
+A visual 3×3 anchor-point grid. The layer position is compensated automatically, including scaled, rotated, and keyframed layers, so the artwork stays in place.
+
+### Create Layer
+
+One-click creation for:
+
+`Null` · `Shape` · `Text` · `Adjustment` · `Solid` · `Camera` · `Light`
+
+When layers are selected and you create a Null, those layers are automatically parented to the new Null without moving.
+
+### Transform
+
+`Center in Comp` · `Fit Comp` · `Fit Width` · `Fit Height`
+
+### Common Effects
+
+`Gaussian Blur` · `Glow` · `Drop Shadow` · `Fill` · `Levels` · `Curves` · `Hue/Saturation` · `Transform` · `Tint`
+
+## Project Organizer
+
+Scan a project to report comps, footage, audio, images, solids, missing items, and unused items.
+
+Organize root-level items into:
 
 ```text
 01_Comps
@@ -45,82 +114,67 @@ AE Project Organizer gives you a clean structure in one click — safely:
 06_Other
 ```
 
-## Install
+Existing folders are left untouched, nothing is deleted, and organizing is wrapped in a single undo step.
 
-1. Download the latest release from the [Releases page](https://github.com/keycut/ae-project-organizer/releases/latest).
-2. Close After Effects.
-3. Copy `AE_Project_Organizer.jsx` into the ScriptUI Panels folder:
+## Responsive by Design
 
-   **Windows**
+The panel adapts when docked narrow, floating wide, or resized:
 
-   ```text
-   C:\Program Files\Adobe\Adobe After Effects <version>\Support Files\Scripts\ScriptUI Panels\
-   ```
+- Tool grids reflow instead of overlapping
+- Cards stack on narrow panels and sit side-by-side on wide panels
+- Preview and curve canvases scale with the panel
+- Navigation stays visible while scrolling
+- Controls remain usable at compact sizes
 
-   **macOS**
+## Compatibility
 
-   ```text
-   /Applications/Adobe After Effects <version>/Scripts/ScriptUI Panels/
-   ```
+- Adobe After Effects **2023 or newer**
+- Windows and macOS
+- CEP panel plus a standalone ScriptUI version
 
-4. Open After Effects.
-5. Open **Window > AE_Project_Organizer.jsx**.
+## Installation
 
-You can also run it once through **File > Scripts > Run Script File...**.
+### CEP Panel
 
-## Usage
+1. Download the latest release ZIP.
+2. Extract it.
+3. Copy the `plugin` folder into Adobe's CEP extensions directory.
+4. Rename the copied folder to `com.keycut.aeprojectorganizer`.
+5. Restart After Effects.
+6. Open **Window > Extensions > AE Project Organizer**.
 
-1. Open your After Effects project.
-2. Click **Scan Project** to preview what was found.
-3. Click **Organize Root Items** to create the folders and move root-level items.
-4. Click **Show Cleanup Report** to review missing and unused items.
-5. Open the **Expressions** tab, select a layer property, choose a preset, adjust Amount/Frequency, and click **Apply Expression**.
+Extension directories:
 
-> Test on a duplicate project first. The script never deletes items, but a backup is always a good idea.
+```text
+Windows: %APPDATA%\Adobe\CEP\extensions\
+macOS:   ~/Library/Application Support/Adobe/CEP/extensions/
+```
+
+> Unsigned development panels may require Adobe CEP PlayerDebugMode to be enabled.
+
+### ScriptUI Version
+
+Copy `AE_Project_Organizer.jsx` into your After Effects `Scripts/ScriptUI Panels` folder, restart After Effects, and open it from the **Window** menu.
 
 ## Roadmap
 
-- [ ] Preview every move before organizing
-- [ ] Custom folder names and organization rules
-- [ ] Duplicate footage detection
-- [ ] Empty folder report
-- [ ] Exportable cleanup report
-- [ ] Optional organization of nested folders
-- [ ] Batch rename tools
-- [ ] Missing footage relinking helper
+- [ ] Signed ZXP installer
+- [ ] Custom curve saving and sharing
+- [ ] Bounce and Elastic curve presets
+- [ ] Target-layer pickers for Follow, Audio, Face Target, and Range Glow
+- [ ] More expression presets
+- [ ] Localization
 
 ## Contributing
 
-Issues, feature requests, screenshots, and pull requests are welcome.
-
-If you test the panel, please include:
-
-- After Effects version
-- Operating system
-- What you clicked
-- What happened
-- A screenshot, if possible
+Issues, ideas, and pull requests are welcome. If you find a bug, include your After Effects version, operating system, the selected layer/property, and the exact message shown by the panel.
 
 ## License
 
-MIT © Amir Mohammad Solgi
+MIT — free to use, modify, and share.
 
+<div align="center">
 
-## CEP Panel
+Built for motion designers who like their panels fast, visual, and a little bit neon.
 
-The repository now includes a responsive dark neon CEP panel in `plugin/`, with:
-
-- Project organizer
-- X-style expression tools with per-tool controls and live preview
-- Flow-style easing curve editor with draggable handles and curve presets
-- Anchor point grid, layer creation, transform helpers, and common effects
-- Automatic parenting of selected layers to a newly created Null
-
-### Panel installation
-
-Copy the `plugin` folder to the Adobe CEP extensions directory and rename it to `com.keycut.aeprojectorganizer`, then restart After Effects and open **Window > Extensions > AE Project Organizer**.
-
-- Windows: `%APPDATA%\Adobe\CEP\extensions\`
-- macOS: `~/Library/Application Support/Adobe/CEP/extensions/`
-
-Unsigned development panels may require Adobe CEP PlayerDebugMode to be enabled.
+</div>
