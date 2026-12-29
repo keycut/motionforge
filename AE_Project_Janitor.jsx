@@ -1,0 +1,349 @@
+/*
+ * AE Project Janitor v0.1.0
+ * A safe, open-source After Effects project organizer.
+ *
+ * Safety rules:
+ * - Never deletes project items.
+ * - Only moves items that are currently at the project root.
+ * - Leaves existing folders and their contents untouched.
+ * - Runs the organize action as one undo step.
+ */
+
+(function (thisObj) {
+    var VERSION = "0.1.0";
+
+    var FOLDERS = {
+        comps: "01_Comps",
+        video: "02_Video",
+        audio: "03_Audio",
+        images: "04_Images",
+        solids: "05_Solids",
+        other: "06_Other"
+    };
+
+    var VIDEO_EXTENSIONS = {
+        mp4: true, mov: true, avi: true, mkv: true, webm: true,
+        mpg: true, mpeg: true, m4v: true, wmv: true, mxf: true
+    };
+
+    var AUDIO_EXTENSIONS = {
+        wav: true, mp3: true, aac: true, m4a: true, aif: true,
+        aiff: true, flac: true, ogg: true, wma: true
+    };
+
+    var IMAGE_EXTENSIONS = {
+        png: true, jpg: true, jpeg: true, gif: true, tif: true,
+        tiff: true, bmp: true, webp: true, psd: true, ai: true,
+        eps: true, svg: true, exr: true, dpx: true
+    };
+
+    function isFolder(item) {
+        return item instanceof FolderItem;
+    }
+
+    function isComp(item) {
+        return item instanceof CompItem;
+    }
+
+    function isFootage(item) {
+        return item instanceof FootageItem;
+    }
+
+    function extensionOf(name) {
+        var dot = name.lastIndexOf(".");
+        if (dot < 0 || dot === name.length - 1) {
+            return "";
+        }
+        return name.substring(dot + 1).toLowerCase();
+    }
+
+    function categoryFor(item) {
+        if (isComp(item)) {
+            return "comps";
+        }
+
+        if (!isFootage(item)) {
+            return "other";
+        }
+
+        try {
+            if (item.mainSource instanceof SolidSource) {
+                return "solids";
+            }
+        } catch (e) {
+            // Continue with extension-based detection.
+        }
+
+        var fileName = item.name;
+        try {
+            if (item.file) {
+                fileName = item.file.name;
+            }
+        } catch (e2) {
+            // Keep the project item name.
+        }
+
+        var ext = extensionOf(fileName);
+        if (VIDEO_EXTENSIONS[ext]) {
+            return "video";
+        }
+        if (AUDIO_EXTENSIONS[ext]) {
+            return "audio";
+        }
+        if (IMAGE_EXTENSIONS[ext]) {
+            return "images";
+        }
+        return "other";
+    }
+
+    function isRootItem(item) {
+        return item.parentFolder === app.project.rootFolder;
+    }
+
+    function isManagedFolder(item) {
+        if (!isFolder(item) || !isRootItem(item)) {
+            return false;
+        }
+        for (var key in FOLDERS) {
+            if (FOLDERS.hasOwnProperty(key) && item.name === FOLDERS[key]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function collectProjectItems() {
+        var items = [];
+        for (var i = 1; i <= app.project.numItems; i++) {
+            items.push(app.project.item(i));
+        }
+        return items;
+    }
+
+    function isMissing(item) {
+        if (!isFootage(item)) {
+            return false;
+        }
+        try {
+            return item.missingFootage === true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function isUnused(item) {
+        if (isFolder(item)) {
+            return false;
+        }
+        try {
+            return !item.usedIn || item.usedIn.length === 0;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function scanProject() {
+        var result = {
+            total: 0,
+            rootMovable: 0,
+            comps: 0,
+            video: 0,
+            audio: 0,
+            images: 0,
+            solids: 0,
+            other: 0,
+            missing: [],
+            unused: []
+        };
+
+        var items = collectProjectItems();
+        result.total = items.length;
+
+        for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+
+            if (isMissing(item)) {
+                result.missing.push(item.name);
+            }
+            if (isUnused(item)) {
+                result.unused.push(item.name);
+            }
+
+            if (!isRootItem(item) || isFolder(item)) {
+                continue;
+            }
+
+            var category = categoryFor(item);
+            result[category]++;
+            result.rootMovable++;
+        }
+
+        return result;
+    }
+
+    function formatScan(result) {
+        var lines = [];
+        lines.push("Project items: " + result.total);
+        lines.push("Root items ready to organize: " + result.rootMovable);
+        lines.push("");
+        lines.push("Comps: " + result.comps);
+        lines.push("Video: " + result.video);
+        lines.push("Audio: " + result.audio);
+        lines.push("Images: " + result.images);
+        lines.push("Solids: " + result.solids);
+        lines.push("Other: " + result.other);
+        lines.push("");
+        lines.push("Missing footage: " + result.missing.length);
+        lines.push("Unused items: " + result.unused.length);
+        return lines.join("\n");
+    }
+
+    function findOrCreateFolder(name) {
+        var items = collectProjectItems();
+        for (var i = 0; i < items.length; i++) {
+            if (isFolder(items[i]) && isRootItem(items[i]) && items[i].name === name) {
+                return items[i];
+            }
+        }
+        return app.project.items.addFolder(name);
+    }
+
+    function organizeProject() {
+        var items = collectProjectItems();
+        var movable = [];
+        var needed = {};
+        var i;
+        var item;
+        var category;
+
+        for (i = 0; i < items.length; i++) {
+            item = items[i];
+            if (!isRootItem(item) || isFolder(item)) {
+                continue;
+            }
+            category = categoryFor(item);
+            movable.push({ item: item, category: category });
+            needed[category] = true;
+        }
+
+        if (movable.length === 0) {
+            return 0;
+        }
+
+        var folders = {};
+        app.beginUndoGroup("AE Project Janitor: Organize");
+        try {
+            for (var key in needed) {
+                if (needed.hasOwnProperty(key)) {
+                    folders[key] = findOrCreateFolder(FOLDERS[key]);
+                }
+            }
+
+            for (i = 0; i < movable.length; i++) {
+                movable[i].item.parentFolder = folders[movable[i].category];
+            }
+        } finally {
+            app.endUndoGroup();
+        }
+
+        return movable.length;
+    }
+
+    function reportText(result) {
+        var lines = [];
+        lines.push("AE Project Janitor report");
+        lines.push("");
+        lines.push(formatScan(result));
+
+        if (result.missing.length > 0) {
+            lines.push("");
+            lines.push("Missing footage:");
+            for (var i = 0; i < result.missing.length; i++) {
+                lines.push("- " + result.missing[i]);
+            }
+        }
+
+        if (result.unused.length > 0) {
+            lines.push("");
+            lines.push("Unused items (report only; nothing was deleted):");
+            for (var j = 0; j < result.unused.length; j++) {
+                lines.push("- " + result.unused[j]);
+            }
+        }
+
+        return lines.join("\n");
+    }
+
+    function buildUI(thisObj) {
+        var panel = (thisObj instanceof Panel)
+            ? thisObj
+            : new Window("palette", "AE Project Janitor", undefined, { resizeable: true });
+
+        panel.orientation = "column";
+        panel.alignChildren = ["fill", "top"];
+        panel.spacing = 8;
+        panel.margins = 12;
+
+        var title = panel.add("statictext", undefined, "AE Project Janitor v" + VERSION);
+        title.alignment = ["center", "top"];
+
+        var help = panel.add(
+            "statictext",
+            undefined,
+            "Organizes root-level items only. Nothing is deleted.",
+            { multiline: true }
+        );
+        help.alignment = ["fill", "top"];
+
+        var scanButton = panel.add("button", undefined, "Scan Project");
+        var organizeButton = panel.add("button", undefined, "Organize Root Items");
+        var reportButton = panel.add("button", undefined, "Show Cleanup Report");
+
+        var output = panel.add("edittext", undefined, "Ready. Click Scan Project.", {
+            multiline: true,
+            readonly: true,
+            scrollable: true
+        });
+        output.preferredSize = [320, 180];
+
+        scanButton.onClick = function () {
+            try {
+                output.text = formatScan(scanProject());
+            } catch (e) {
+                output.text = "Scan failed: " + e.toString();
+            }
+        };
+
+        organizeButton.onClick = function () {
+            try {
+                var moved = organizeProject();
+                output.text = "Organized " + moved + " root item(s).\n\n" + formatScan(scanProject());
+            } catch (e) {
+                output.text = "Organize failed: " + e.toString();
+            }
+        };
+
+        reportButton.onClick = function () {
+            try {
+                output.text = reportText(scanProject());
+            } catch (e) {
+                output.text = "Report failed: " + e.toString();
+            }
+        };
+
+        panel.onResizing = panel.onResize = function () {
+            this.layout.resize();
+        };
+
+        if (panel instanceof Window) {
+            panel.center();
+            panel.show();
+        } else {
+            panel.layout.layout(true);
+        }
+
+        return panel;
+    }
+
+    buildUI(thisObj);
+})(this);
