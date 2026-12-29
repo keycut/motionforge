@@ -6,7 +6,7 @@
 
 ### Organize projects. Build motion. Shape every curve.
 
-A responsive dark-neon After Effects panel with project organization, X-style expression tools, live motion preview, a Flow-style easing editor, anchor-point controls, layer creation, transform helpers, and common effects.
+A responsive dark-neon After Effects panel with project organization, expression tools, live motion preview, a Flow-style easing editor, anchor-point controls, layer creation, transform helpers, and common effects.
 
 [![Release](https://img.shields.io/github/v/release/keycut/motionforge?style=for-the-badge&color=8b5cff)](https://github.com/keycut/motionforge/releases/latest)
 [![After Effects](https://img.shields.io/badge/After%20Effects-2023%2B-22e6ff?style=for-the-badge)](https://www.adobe.com/products/aftereffects.html)
@@ -44,7 +44,7 @@ Included presets:
 
 ## Expression Tools
 
-The expression library follows the workflow and controls of the X panel, rebuilt for a modern responsive CEP interface.
+The expression library is built for a modern responsive CEP interface.
 
 | Tool | Controls |
 |---|---|
