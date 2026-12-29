@@ -1,47 +1,103 @@
-# AE Project Organizer
+<p align="center">
+  <img src="assets/banner.svg" alt="AE Project Organizer" width="100%">
+</p>
 
-A safe, open-source After Effects panel that organizes messy projects without deleting anything.
+<p align="center">
+  <strong>A safe, open-source After Effects panel that organizes messy projects without deleting anything.</strong>
+</p>
 
-## What it does
+<p align="center">
+  <a href="https://github.com/keycut/ae-project-organizer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/keycut/ae-project-organizer"></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg">
+  <img alt="After Effects" src="https://img.shields.io/badge/After%20Effects-ScriptUI-9999FF.svg">
+</p>
 
-- Scans the current After Effects project.
-- Counts root-level comps, video, audio, images, solids, and other items.
-- Moves root-level items into numbered folders:
-  - `01_Comps`
-  - `02_Video`
-  - `03_Audio`
-  - `04_Images`
-  - `05_Solids`
-  - `06_Other`
-- Reports missing footage.
-- Reports unused project items without deleting them.
-- Leaves existing folders and their contents untouched.
-- Runs organizing as one undo step.
+## Why AE Project Organizer?
+
+Motion projects grow fast. Comps, footage, audio, images, and solids end up mixed together at the project root, while missing and unused items quietly pile up.
+
+AE Project Organizer gives you a clean structure in one click — safely:
+
+- **Nothing is deleted.**
+- Existing folders and their contents are left untouched.
+- Only root-level items are moved.
+- Organizing runs as **one undo step**.
+
+## Features
+
+| Feature | What it does |
+| --- | --- |
+| **Scan Project** | Counts root-level comps, video, audio, images, solids, and other items |
+| **Organize Root Items** | Moves root items into numbered folders |
+| **Cleanup Report** | Lists missing footage and unused project items |
+| **Safe by default** | Report-only cleanup; no automatic deletion |
+
+### Folder structure
+
+```text
+01_Comps
+02_Video
+03_Audio
+04_Images
+05_Solids
+06_Other
+```
 
 ## Install
 
-1. Close After Effects.
-2. Copy `AE_Project_Organizer.jsx` into the ScriptUI Panels folder:
-   - Windows: `C:\Program Files\Adobe\Adobe After Effects <version>\Support Files\Scripts\ScriptUI Panels\`
-   - macOS: `/Applications/Adobe After Effects <version>/Scripts/ScriptUI Panels/`
-3. Open After Effects.
-4. Open **Window > AE_Project_Organizer.jsx**.
+1. Download the latest release from the [Releases page](https://github.com/keycut/ae-project-organizer/releases/latest).
+2. Close After Effects.
+3. Copy `AE_Project_Organizer.jsx` into the ScriptUI Panels folder:
+
+   **Windows**
+
+   ```text
+   C:\Program Files\Adobe\Adobe After Effects <version>\Support Files\Scripts\ScriptUI Panels\
+   ```
+
+   **macOS**
+
+   ```text
+   /Applications/Adobe After Effects <version>/Scripts/ScriptUI Panels/
+   ```
+
+4. Open After Effects.
+5. Open **Window > AE_Project_Organizer.jsx**.
 
 You can also run it once through **File > Scripts > Run Script File...**.
 
-## Safety
+## Usage
 
-AE Project Organizer never deletes project items. Version 0.1.0 only moves items that are currently at the project root. Test it on a duplicate project first.
+1. Open your After Effects project.
+2. Click **Scan Project** to preview what was found.
+3. Click **Organize Root Items** to create the folders and move root-level items.
+4. Click **Show Cleanup Report** to review missing and unused items.
+
+> Test on a duplicate project first. The script never deletes items, but a backup is always a good idea.
 
 ## Roadmap
 
-- Preview before organizing
-- Custom folder names and rules
-- Duplicate footage detection
-- Empty folder report
-- Exportable cleanup report
-- Optional organization of nested folders
+- [ ] Preview every move before organizing
+- [ ] Custom folder names and organization rules
+- [ ] Duplicate footage detection
+- [ ] Empty folder report
+- [ ] Exportable cleanup report
+- [ ] Optional organization of nested folders
+- [ ] Batch rename tools
+- [ ] Missing footage relinking helper
+
+## Contributing
+
+Issues, feature requests, screenshots, and pull requests are welcome.
+
+If you test the panel, please include:
+
+- After Effects version
+- Operating system
+- What you clicked
+- What happened
+- A screenshot, if possible
 
 ## License
 
-MIT
+MIT © Amir Mohammad Solgi
