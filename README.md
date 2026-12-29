@@ -31,6 +31,8 @@ AE Project Organizer gives you a clean structure in one click — safely:
 | **Organize Root Items** | Moves root items into numbered folders |
 | **Cleanup Report** | Lists missing footage and unused project items |
 | **Safe by default** | Report-only cleanup; no automatic deletion |
+| **Expression presets** | Apply Wiggle, Bounce, Squash and Stretch, Flicker, Stop Motion, Orbit, Pendulum, Float, Spin, and Loop presets to selected properties |
+| **Remove expressions** | Clear expressions from selected properties in one click |
 
 ### Folder structure
 
@@ -72,6 +74,7 @@ You can also run it once through **File > Scripts > Run Script File...**.
 2. Click **Scan Project** to preview what was found.
 3. Click **Organize Root Items** to create the folders and move root-level items.
 4. Click **Show Cleanup Report** to review missing and unused items.
+5. Open the **Expressions** tab, select a layer property, choose a preset, adjust Amount/Frequency, and click **Apply Expression**.
 
 > Test on a duplicate project first. The script never deletes items, but a backup is always a good idea.
 
