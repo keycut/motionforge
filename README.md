@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme-hero.png" alt="AE Project Organizer" width="100%">
+<img src="assets/readme-hero.webp" alt="AE Project Organizer" width="100%">
 
 # AE Project Organizer
 
@@ -34,7 +34,7 @@ Motion work gets messy fast. AE Project Organizer brings the small actions you r
 
 ## Flow-style Curve Editor
 
-<img src="assets/readme-curve-editor.png" alt="Flow-style curve editor" width="100%">
+<img src="assets/readme-curve-editor.webp" alt="Flow-style curve editor" width="100%">
 
 Drag the Bézier handles, watch the rhythm of the curve, choose from visual presets, and apply the result directly to selected keyframes.
 
@@ -77,7 +77,7 @@ Every slider also has a numeric field, so values can be typed precisely.
 
 ## Quick Tools
 
-<img src="assets/readme-quick-tools.png" alt="Quick Tools" width="100%">
+<img src="assets/readme-quick-tools.webp" alt="Quick Tools" width="100%">
 
 ### Anchor Point
 
